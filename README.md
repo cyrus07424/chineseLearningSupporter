@@ -7,6 +7,7 @@
 - セリフ全文の日本語訳の表示切り替え
 - ブラウザ標準の Web Speech API (SpeechSynthesis) を使った中国語の読み上げ（追加ライブラリ不要、対応ブラウザで利用可能）
 - 学習コンテンツは `app/data/skits.ts` に定義されており、ステージを追加してコンテンツを充実させていけます
+- 単語クイズ（中文→日本語／日本語→中文の4択、統計はブラウザに保存）。単語データは `app/data/words.ts` に定義されています。もとは別リポジトリ cjWordQuiz（Nuxt製）で、2026-12-05 に本アプリへ統合しました（全917件から中国語が空の3件と不適切な語11件を除いた903件を取り込み。ピンイン・意味が未整備の語が多く、少しずつ整備していきます）
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { stages } from "./data/skits";
 import StageSelector from "./components/StageSelector";
 import StageView from "./components/StageView";
+import WordQuiz from "./components/WordQuiz";
 
 const STORAGE_KEY = "chineseLeaningSupporter.clearedStageIds";
 
 export default function Home() {
   const [clearedStageIds, setClearedStageIds] = useState<string[]>([]);
   const [selectedStageId, setSelectedStageId] = useState<string | null>(null);
+  const [mainTab, setMainTab] = useState<"skit" | "quiz">("skit");
 
   useEffect(() => {
     try {
@@ -47,11 +49,44 @@ export default function Home() {
           <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
             中国語学習サポーター
           </h1>
-          <p className="text-center text-gray-500 mb-8">
+          <p className="text-center text-gray-500 mb-6">
             スキット形式でステージをクリアしながら中国語を学ぼう
           </p>
 
-          {selectedStage ? (
+          {!selectedStage && (
+            <div className="flex gap-2 mb-8" role="tablist" aria-label="学習モード">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mainTab === "skit"}
+                onClick={() => setMainTab("skit")}
+                className={`flex-1 font-bold py-2 px-4 rounded-lg border ${
+                  mainTab === "skit"
+                    ? "bg-blue-500 text-white border-blue-500"
+                    : "bg-white text-gray-600 border-gray-300 hover:bg-blue-50"
+                }`}
+              >
+                スキット学習
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mainTab === "quiz"}
+                onClick={() => setMainTab("quiz")}
+                className={`flex-1 font-bold py-2 px-4 rounded-lg border ${
+                  mainTab === "quiz"
+                    ? "bg-blue-500 text-white border-blue-500"
+                    : "bg-white text-gray-600 border-gray-300 hover:bg-blue-50"
+                }`}
+              >
+                単語クイズ
+              </button>
+            </div>
+          )}
+
+          {mainTab === "quiz" && !selectedStage ? (
+            <WordQuiz />
+          ) : selectedStage ? (
             <StageView
               stage={selectedStage}
               onClear={() => handleClear(selectedStage.id)}

@@ -13,9 +13,33 @@ export default function StageSelector({
   clearedStageIds,
   onSelect,
 }: Props) {
+  const clearedCount = stages.filter((s) =>
+    clearedStageIds.includes(s.id),
+  ).length;
+  const progressPercent =
+    stages.length > 0 ? Math.round((clearedCount / stages.length) * 100) : 0;
+
   return (
     <div>
       <h2 className="text-xl font-bold text-gray-800 mb-4">ステージ選択</h2>
+      <div className="mb-6" aria-label="学習の進捗">
+        <p className="text-sm text-gray-600 mb-2">
+          クリア数：{clearedCount}／{stages.length}ステージ（{progressPercent}
+          %）
+        </p>
+        <div
+          className="h-3 w-full rounded-full bg-gray-200 overflow-hidden"
+          role="progressbar"
+          aria-valuenow={progressPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className="h-full bg-blue-500 transition-all"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+      </div>
       <ul className="space-y-3">
         {stages.map((stage, idx) => {
           const isCleared = clearedStageIds.includes(stage.id);

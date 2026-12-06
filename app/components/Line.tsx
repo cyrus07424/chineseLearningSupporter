@@ -7,9 +7,10 @@ import { useSpeech } from "../hooks/useSpeech";
 type Props = {
   line: LineType;
   showTranslation: boolean;
+  speechRate?: number;
 };
 
-export default function Line({ line, showTranslation }: Props) {
+export default function Line({ line, showTranslation, speechRate = 0.9 }: Props) {
   const { supported, speak, speakingText } = useSpeech();
   const fullText = line.words.map((w) => w.text).join("");
   const isSpeaking = speakingText === fullText;
@@ -23,7 +24,7 @@ export default function Line({ line, showTranslation }: Props) {
         {supported && (
           <button
             type="button"
-            onClick={() => speak(fullText)}
+            onClick={() => speak(fullText, { rate: speechRate })}
             aria-label="読み上げる"
             className={`text-sm px-2 py-1 rounded border ${
               isSpeaking

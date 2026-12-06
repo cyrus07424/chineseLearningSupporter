@@ -12,10 +12,12 @@ type Props = {
 
 export default function StageView({ stage, onClear, onBack }: Props) {
   const [showTranslation, setShowTranslation] = useState(false);
+  const [slowSpeech, setSlowSpeech] = useState(false);
+  const speechRate = slowSpeech ? 0.7 : 0.9;
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <button
           type="button"
           onClick={onBack}
@@ -31,6 +33,15 @@ export default function StageView({ stage, onClear, onBack }: Props) {
             className="cursor-pointer"
           />
           全文の日本語訳を表示
+        </label>
+        <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={slowSpeech}
+            onChange={(e) => setSlowSpeech(e.target.checked)}
+            className="cursor-pointer"
+          />
+          読み上げをゆっくりにする
         </label>
       </div>
 
@@ -51,7 +62,7 @@ export default function StageView({ stage, onClear, onBack }: Props) {
       </section>
 
       {stage.lines.map((line, idx) => (
-        <Line key={idx} line={line} showTranslation={showTranslation} />
+        <Line key={idx} line={line} showTranslation={showTranslation} speechRate={speechRate} />
       ))}
 
       <div className="text-center mt-6">

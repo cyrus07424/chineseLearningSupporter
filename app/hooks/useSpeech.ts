@@ -16,7 +16,7 @@ export function useSpeech() {
     );
   }, []);
 
-  const speak = useCallback((text: string, lang: string = "zh-CN", rate: number = 0.9) => {
+  const speak = useCallback((text: string, options?: { lang?: string; rate?: number }) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       return;
     }
@@ -24,8 +24,8 @@ export function useSpeech() {
 
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-    utterance.rate = rate;
+    utterance.lang = options?.lang ?? "zh-CN";
+    utterance.rate = options?.rate ?? 0.9;
     utterance.onstart = () => setSpeakingText(text);
     utterance.onend = () => setSpeakingText(null);
     utterance.onerror = () => setSpeakingText(null);

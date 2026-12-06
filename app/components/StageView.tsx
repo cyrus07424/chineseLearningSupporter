@@ -17,7 +17,7 @@ export default function StageView({ stage, onClear, onBack }: Props) {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <button
           type="button"
           onClick={onBack}

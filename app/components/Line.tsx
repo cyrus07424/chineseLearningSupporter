@@ -24,7 +24,7 @@ export default function Line({ line, showTranslation, speechRate = 0.9 }: Props)
         {supported && (
           <button
             type="button"
-            onClick={() => speak(fullText, "zh-CN", speechRate)}
+            onClick={() => speak(fullText, { rate: speechRate })}
             aria-label="読み上げる"
             className={`text-sm px-2 py-1 rounded border ${
               isSpeaking

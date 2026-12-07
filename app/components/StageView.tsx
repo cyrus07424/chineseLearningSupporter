@@ -78,10 +78,10 @@ export default function StageView({ stage, onClear, onBack }: Props) {
               stage.lines
                 .flatMap((line) => line.words)
                 .filter((word) => word.pinyin !== "")
-                .map((word) => [word.text, word] as const),
+                .map((word) => [`${word.text}|${word.pinyin}|${word.meaning}`, word] as const),
             ).values(),
           ).map((word) => (
-            <li key={word.text} className="flex flex-wrap items-baseline gap-x-2 text-gray-700">
+            <li key={`${word.text}|${word.pinyin}|${word.meaning}`} className="flex flex-wrap items-baseline gap-x-2 text-gray-700">
               <span className="font-semibold text-gray-800">{word.text}</span>
               <span className="text-sm text-gray-500">{word.pinyin}</span>
               <span className="text-sm">{word.meaning}</span>

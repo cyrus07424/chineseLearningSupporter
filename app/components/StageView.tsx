@@ -65,6 +65,31 @@ export default function StageView({ stage, onClear, onBack }: Props) {
         <Line key={idx} line={line} showTranslation={showTranslation} speechRate={speechRate} />
       ))}
 
+      <section
+        aria-labelledby="stage-words-title"
+        className="mt-8 rounded-lg border border-gray-200 bg-gray-50 p-4"
+      >
+        <h3 id="stage-words-title" className="mb-3 text-lg font-bold text-gray-800">
+          このステージの単語
+        </h3>
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+          {Array.from(
+            new Map(
+              stage.lines
+                .flatMap((line) => line.words)
+                .filter((word) => word.pinyin !== "")
+                .map((word) => [`${word.text}|${word.pinyin}|${word.meaning}`, word] as const),
+            ).values(),
+          ).map((word) => (
+            <li key={`${word.text}|${word.pinyin}|${word.meaning}`} className="flex flex-wrap items-baseline gap-x-2 text-gray-700">
+              <span className="font-semibold text-gray-800">{word.text}</span>
+              <span className="text-sm text-gray-500">{word.pinyin}</span>
+              <span className="text-sm">{word.meaning}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className="text-center mt-6">
         <button
           type="button"

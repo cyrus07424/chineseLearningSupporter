@@ -60,7 +60,7 @@ export default function Home() {
                 role="tab"
                 aria-selected={mainTab === "skit"}
                 onClick={() => setMainTab("skit")}
-                className={`flex-1 font-bold py-2 px-4 rounded-lg border ${
+                className={`flex-1 font-bold py-3 px-4 min-h-[48px] rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                   mainTab === "skit"
                     ? "bg-blue-500 text-white border-blue-500"
                     : "bg-white text-gray-600 border-gray-300 hover:bg-blue-50"
@@ -73,7 +73,7 @@ export default function Home() {
                 role="tab"
                 aria-selected={mainTab === "quiz"}
                 onClick={() => setMainTab("quiz")}
-                className={`flex-1 font-bold py-2 px-4 rounded-lg border ${
+                className={`flex-1 font-bold py-3 px-4 min-h-[48px] rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                   mainTab === "quiz"
                     ? "bg-blue-500 text-white border-blue-500"
                     : "bg-white text-gray-600 border-gray-300 hover:bg-blue-50"

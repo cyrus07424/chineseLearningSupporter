@@ -276,7 +276,7 @@ export default function WordQuiz() {
                 key={idx}
                 type="button"
                 onClick={() => selectAnswer(option)}
-                className="w-full text-left border border-gray-300 rounded-lg px-4 py-3 hover:bg-blue-50 font-medium text-gray-800"
+                className="w-full min-h-[48px] text-left border border-gray-300 rounded-lg px-4 py-3 hover:bg-blue-50 font-medium text-gray-800 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:bg-blue-100"
               >
                 <RubyText text={option.text} ruby={option.ruby} />
               </button>

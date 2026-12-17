@@ -52,13 +52,20 @@ export default function StageSelector({
                 type="button"
                 disabled={!isUnlocked}
                 onClick={() => onSelect(stage.id)}
-                className={`w-full text-left border rounded-lg p-4 flex items-center justify-between ${
+                className={`w-full text-left border rounded-lg p-4 flex items-center justify-between transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                   isUnlocked
-                    ? "bg-white hover:bg-blue-50 border-gray-200 cursor-pointer"
+                    ? "bg-white hover:bg-blue-50 active:bg-blue-100 border-gray-200 cursor-pointer"
                     : "bg-gray-100 border-gray-200 cursor-not-allowed opacity-60"
                 }`}
               >
                 <span>
+                  <span className="mb-1 inline-block rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">
+                    {stage.title.includes("初級")
+                      ? "初級"
+                      : stage.title.includes("中級")
+                        ? "中級"
+                        : "共通"}
+                  </span>
                   <span className="block font-semibold text-gray-800">
                     {stage.title}
                   </span>

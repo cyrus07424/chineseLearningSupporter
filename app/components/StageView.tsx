@@ -94,7 +94,7 @@ export default function StageView({ stage, onClear, onBack }: Props) {
         <button
           type="button"
           onClick={onClear}
-          className="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg shadow"
+          className="min-h-[48px] bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
         >
           ステージクリア！
         </button>

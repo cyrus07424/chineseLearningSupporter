@@ -14,8 +14,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cyrus07424.github.io/chineseLearningSupporter/"),
   title: "中国語学習サポーター",
   description: "日本語話者向け、スキット形式で学ぶ中国語学習コンテンツ",
+  openGraph: {
+    title: "中国語学習サポーター",
+    description: "日本語話者向け、スキット形式で学ぶ中国語学習コンテンツ",
+    url: "https://cyrus07424.github.io/chineseLearningSupporter/",
+    siteName: "中国語学習サポーター",
+    locale: "ja_JP",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "中国語学習サポーター",
+    description: "日本語話者向け、スキット形式で学ぶ中国語学習コンテンツ",
+  },
 };
 
 export default function RootLayout({

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Stage } from "../data/skits";
 import Line from "./Line";
+import { useSpeech } from "../hooks/useSpeech";
 
 type Props = {
   stage: Stage;
@@ -14,6 +15,48 @@ export default function StageView({ stage, onClear, onBack }: Props) {
   const [showTranslation, setShowTranslation] = useState(false);
   const [slowSpeech, setSlowSpeech] = useState(false);
   const speechRate = slowSpeech ? 0.7 : 0.9;
+  const { supported } = useSpeech();
+  const [playingAll, setPlayingAll] = useState(false);
+  const playingRef = useRef(false);
+
+  const stopAll = () => {
+    playingRef.current = false;
+    setPlayingAll(false);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  };
+
+  const playAll = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    playingRef.current = true;
+    setPlayingAll(true);
+    stage.lines.forEach((line, idx) => {
+      const text = line.words.map((w) => w.text).join("");
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "zh-CN";
+      utterance.rate = speechRate;
+      if (idx === stage.lines.length - 1) {
+        utterance.onend = () => {
+          if (playingRef.current) {
+            playingRef.current = false;
+            setPlayingAll(false);
+          }
+        };
+        utterance.onerror = utterance.onend;
+      }
+      window.speechSynthesis.speak(utterance);
+    });
+  };
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
 
   return (
     <div>
@@ -60,6 +103,19 @@ export default function StageView({ stage, onClear, onBack }: Props) {
         <p className="font-semibold text-gray-800">{stage.grammar.example}</p>
         <p className="text-sm text-gray-600">{stage.grammar.exampleTranslation}</p>
       </section>
+
+      {supported && (
+        <div className="mb-4">
+          <button
+            type="button"
+            onClick={playingAll ? stopAll : playAll}
+            aria-pressed={playingAll}
+            className="min-h-[48px] w-full sm:w-auto bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            {playingAll ? "⏹ 連続再生を停止" : "▶ 全セリフを連続再生"}
+          </button>
+        </div>
+      )}
 
       {stage.lines.map((line, idx) => (
         <Line key={idx} line={line} showTranslation={showTranslation} speechRate={speechRate} />

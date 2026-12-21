@@ -36,7 +36,7 @@ export default function Line({ line, showTranslation, speechRate = 0.9 }: Props)
           </button>
         )}
       </div>
-      <div className="leading-relaxed">
+      <div className="leading-loose">
         {line.words.map((word, idx) => (
           <WordToken key={idx} word={word} />
         ))}

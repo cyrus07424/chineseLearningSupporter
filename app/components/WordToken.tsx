@@ -13,7 +13,7 @@ export default function WordToken({ word }: Props) {
   const isPunctuation = !word.meaning && !word.pinyin;
 
   if (isPunctuation) {
-    return <span className="text-gray-800">{word.text}</span>;
+    return <span className="text-xl text-gray-800">{word.text}</span>;
   }
 
   return (
@@ -21,7 +21,7 @@ export default function WordToken({ word }: Props) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="text-lg font-medium text-gray-800 border-b-2 border-dashed border-blue-400 hover:bg-blue-50 rounded px-0.5 cursor-pointer"
+        className="text-xl leading-relaxed font-medium text-gray-800 border-b-2 border-dashed border-blue-400 hover:bg-blue-50 rounded px-0.5 cursor-pointer"
         aria-expanded={open}
       >
         {word.text}

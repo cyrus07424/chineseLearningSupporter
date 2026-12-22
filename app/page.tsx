@@ -43,10 +43,10 @@ export default function Home() {
   const selectedStage = stages.find((s) => s.id === selectedStageId) ?? null;
 
   return (
-    <div className="min-h-screen bg-gray-100 py-8">
-      <div className="max-w-2xl mx-auto px-4">
-        <div className="bg-white rounded-lg shadow-lg p-8">
-          <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
+    <div className="min-h-screen bg-gray-100 py-4 sm:py-8">
+      <div className="max-w-2xl mx-auto px-3 sm:px-4">
+        <div className="bg-white rounded-lg shadow-lg p-4 sm:p-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-2">
             中国語学習サポーター
           </h1>
           <p className="text-center text-gray-500 mb-6">

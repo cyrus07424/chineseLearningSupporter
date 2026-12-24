@@ -204,14 +204,14 @@ export default function WordQuiz() {
                 <button
                   type="button"
                   onClick={() => start(m)}
-                  className="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
+                  className="flex-1 min-h-[48px] bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:bg-blue-700"
                 >
                   開始
                 </button>
                 <button
                   type="button"
                   onClick={() => resetStats(m)}
-                  className="border border-gray-300 text-gray-600 hover:bg-gray-50 font-bold py-2 px-4 rounded-lg"
+                  className="min-h-[48px] border border-gray-300 text-gray-600 hover:bg-gray-50 font-bold py-3 px-4 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:bg-gray-100"
                 >
                   リセット
                 </button>

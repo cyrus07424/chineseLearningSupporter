@@ -231,7 +231,7 @@ export default function WordQuiz() {
         <button
           type="button"
           onClick={() => setMode(null)}
-          className="text-sm text-gray-500 hover:text-gray-700"
+          className="min-h-[48px] inline-flex items-center px-3 py-2 -ml-3 rounded-lg text-sm text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:bg-gray-100"
         >
           ← モード選択に戻る
         </button>

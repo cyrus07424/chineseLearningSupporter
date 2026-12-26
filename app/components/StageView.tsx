@@ -64,7 +64,7 @@ export default function StageView({ stage, onClear, onBack }: Props) {
         <button
           type="button"
           onClick={onBack}
-          className="text-sm text-gray-500 hover:text-gray-700"
+          className="inline-flex min-h-[48px] items-center rounded-lg px-3 py-2 text-sm text-gray-500 transition hover:bg-gray-100 hover:text-gray-700 active:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
         >
           ← ステージ一覧に戻る
         </button>

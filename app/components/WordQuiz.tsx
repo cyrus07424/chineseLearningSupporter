@@ -258,7 +258,7 @@ export default function WordQuiz() {
                   type="button"
                   onClick={() => speak(question.questionSpeech!)}
                   aria-label="読み上げる"
-                  className="ml-2 text-sm px-2 py-1 rounded border text-blue-600 border-blue-300 hover:bg-blue-50 align-middle"
+                  className="ml-2 inline-flex min-h-[40px] min-w-[40px] items-center justify-center text-sm px-3 py-2 rounded-lg border text-blue-600 border-blue-300 hover:bg-blue-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:bg-blue-100 align-middle"
                 >
                   🔊
                 </button>
@@ -308,7 +308,7 @@ export default function WordQuiz() {
                   type="button"
                   onClick={() => speak(question.correct.speechText!)}
                   aria-label="読み上げる"
-                  className="ml-2 text-sm px-2 py-1 rounded border text-blue-600 border-blue-300 hover:bg-blue-50"
+                  className="ml-2 inline-flex min-h-[40px] min-w-[40px] items-center justify-center text-sm px-3 py-2 rounded-lg border text-blue-600 border-blue-300 hover:bg-blue-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:bg-blue-100"
                 >
                   🔊
                 </button>

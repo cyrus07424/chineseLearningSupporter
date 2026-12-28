@@ -68,21 +68,21 @@ export default function StageView({ stage, onClear, onBack }: Props) {
         >
           ← ステージ一覧に戻る
         </button>
-        <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer select-none">
+        <label className="flex min-h-[48px] items-center gap-2 rounded-lg px-2 py-2 text-sm text-gray-700 cursor-pointer select-none transition hover:bg-gray-100 focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2">
           <input
             type="checkbox"
             checked={showTranslation}
             onChange={(e) => setShowTranslation(e.target.checked)}
-            className="cursor-pointer"
+            className="h-5 w-5 cursor-pointer shrink-0"
           />
           全文の日本語訳を表示
         </label>
-        <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer select-none">
+        <label className="flex min-h-[48px] items-center gap-2 rounded-lg px-2 py-2 text-sm text-gray-700 cursor-pointer select-none transition hover:bg-gray-100 focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2">
           <input
             type="checkbox"
             checked={slowSpeech}
             onChange={(e) => setSlowSpeech(e.target.checked)}
-            className="cursor-pointer"
+            className="h-5 w-5 cursor-pointer shrink-0"
           />
           読み上げをゆっくりにする
         </label>

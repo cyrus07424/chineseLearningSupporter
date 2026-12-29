@@ -52,7 +52,8 @@ export default function StageSelector({
                 type="button"
                 disabled={!isUnlocked}
                 onClick={() => onSelect(stage.id)}
-                className={`w-full text-left border rounded-lg p-4 flex items-center justify-between transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+                aria-label={`${stage.title}${isCleared ? "（クリア済み）" : isUnlocked ? "" : "（前のステージをクリアすると解放されます）"}`}
+                className={`w-full min-h-[64px] text-left border rounded-lg p-4 flex items-center justify-between transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                   isUnlocked
                     ? "bg-white hover:bg-blue-50 active:bg-blue-100 border-gray-200 cursor-pointer"
                     : "bg-gray-100 border-gray-200 cursor-not-allowed opacity-60"
@@ -76,7 +77,7 @@ export default function StageSelector({
                     文法：{stage.grammar.title}
                   </span>
                 </span>
-                <span className="text-2xl ml-3 shrink-0">
+                <span className="text-2xl ml-3 shrink-0" aria-hidden="true">
                   {isCleared ? "✅" : isUnlocked ? "▶️" : "🔒"}
                 </span>
               </button>

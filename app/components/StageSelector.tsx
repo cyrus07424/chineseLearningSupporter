@@ -26,6 +26,9 @@ export default function StageSelector({
         <p className="text-sm text-gray-600 mb-2">
           クリア数：{clearedCount}／{stages.length}ステージ（{progressPercent}
           %）
+          {clearedCount >= stages.length
+            ? "・全ステージクリア済みです"
+            : `・あと${stages.length - clearedCount}ステージです`}
         </p>
         <div
           className="h-3 w-full rounded-full bg-gray-200 overflow-hidden"
@@ -33,6 +36,7 @@ export default function StageSelector({
           aria-valuenow={progressPercent}
           aria-valuemin={0}
           aria-valuemax={100}
+          aria-valuetext={`${clearedCount}／${stages.length}ステージ クリア`}
         >
           <div
             className="h-full bg-blue-500 transition-all"

@@ -63,7 +63,7 @@ export default function StageSelector({
                     : "bg-gray-100 border-gray-200 cursor-not-allowed opacity-60"
                 }`}
               >
-                <span>
+                <span className="min-w-0 flex-1">
                   <span className="mb-1 inline-block rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">
                     {stage.title.includes("初級")
                       ? "初級"
@@ -74,7 +74,7 @@ export default function StageSelector({
                   <span className="block font-semibold text-gray-800">
                     {stage.title}
                   </span>
-                  <span className="block text-sm text-gray-500">
+                  <span className="block break-words text-sm text-gray-500">
                     {stage.description}
                   </span>
                   <span className="mt-1 block text-sm font-medium text-blue-700">

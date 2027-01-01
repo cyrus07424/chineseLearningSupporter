@@ -285,7 +285,7 @@ export default function WordQuiz() {
         </div>
       ) : (
         <div className="border border-gray-200 rounded-lg p-4">
-          <p className="text-center text-2xl mb-4">
+          <p className="text-center text-2xl mb-4" role="status" aria-live="polite">
             {lastCorrect ? "✅ 正解!" : "❌ 不正解"}
           </p>
           <div className="bg-blue-50 rounded-lg p-4 mb-3">

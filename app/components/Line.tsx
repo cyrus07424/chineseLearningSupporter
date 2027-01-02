@@ -26,10 +26,10 @@ export default function Line({ line, showTranslation, speechRate = 0.9 }: Props)
             type="button"
             onClick={() => speak(fullText, { rate: speechRate })}
             aria-label="読み上げる"
-            className={`text-sm px-2 py-1 rounded border ${
+            className={`inline-flex items-center min-h-[40px] px-3 py-2 text-sm rounded border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
               isSpeaking
                 ? "bg-blue-500 text-white border-blue-500"
-                : "text-blue-600 border-blue-300 hover:bg-blue-50"
+                : "text-blue-600 border-blue-300 hover:bg-blue-50 active:bg-blue-100"
             }`}
           >
             🔊 {isSpeaking ? "再生中..." : "読み上げ"}
